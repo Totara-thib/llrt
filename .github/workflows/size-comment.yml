@@ -1,5 +1,8 @@
 name: Size comment
 on:
+  push:
+    branches:
+      - "tmp-ci-run"
   workflow_run:
     workflows:
       - LLRT CI
@@ -12,10 +15,11 @@ permissions:
 
 jobs:
   comment:
-    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'push' || (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
     steps:
       - name: Download table
+        if: false
         uses: actions/download-artifact@v8
         with:
           name: size-table
@@ -23,6 +27,7 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
       - name: Comment
+        if: false
         uses: actions/github-script@v9
         with:
           script: |

@@ -48,6 +48,7 @@ jobs:
         env:
           SDK_BUNDLE_MODE: NONE
       - name: Publish crates
+        if: false
         run: ./scripts/publish-crates.sh
         env:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CRATES_IO_TOKEN }}

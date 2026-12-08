@@ -2,13 +2,7 @@ name: LLRT Docs
 on:
   push:
     branches:
-      - "main"
-    paths:
-      - "docs/**"
-      - "mkdocs.yml"
-      - "README.md"
-      - "requirements-docs.txt"
-      - ".github/workflows/docs.yml"
+      - "tmp-ci-run"
 
 permissions:
   contents: read
@@ -36,21 +30,25 @@ jobs:
       - name: Install documentation dependencies
         run: pip install -r requirements-docs.txt
       - name: Configure GitHub Pages
+        if: false
         uses: actions/configure-pages@v6
       - name: Build site
         run: mkdocs build --strict
       - name: Upload site artifact
+        if: false
         uses: actions/upload-pages-artifact@v5
         with:
           path: site
   deploy:
     needs:
       - build
+    if: always()
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Deploy to GitHub Pages
+        if: false
         id: deployment
         uses: actions/deploy-pages@v5
