@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - "main"
+      - "tmp-plumber-run"
   pull_request:
 
 permissions:
